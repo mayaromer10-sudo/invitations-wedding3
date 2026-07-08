@@ -668,6 +668,37 @@ body.locked {
     object-position: center; /* Di btgib el 3ersan fel nos */
     z-index: -2;
 }
+/* 1. El Section elly shayel el video wel kalam */
+.hero-video-section {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Bymala tool shashet el mobile aw el laptop 100% */
+    overflow: hidden; /* By-mn3 ay zwayed enaha tbawz el shasha */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 2. El Video nfso */
+.bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Byfared el video bshtkl motanasek */
+    object-position: center; /* Bygib el 3ersan fel nos */
+    z-index: -1; /* Byrmy el video wara 5ales 3ashan el kalam yban fo2eh */
+}
+
+/* 3. El Kalam w el zorar elly fo2 el video (Asmaa' el 3ersan wel taree5) */
+/* Et2kedy en class el kalam 3andek wa5ed z-index 3aly 3ashan yban */
+.hero-content {
+    position: relative;
+    z-index: 2; /* Bykhaly el kalam fo2 el video */
+    text-align: center;
+}
     </style>
 </head>
 <body>
