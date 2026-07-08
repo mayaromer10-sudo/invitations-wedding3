@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>James & Emma - Wedding Invitation</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f5f4f0;
+            --text-gold: #9c8059;
+            --text-dark: #8b6d47;
+            --bg-brown: #876943;
+            --border-color: #d8cebe;
+            --font-script: 'Pinyon Script', cursive;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-gold);
+            font-family: var(--font-serif);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            text-align: center;
+        }
+
+        /* --- UI Elements --- */
+        .audio-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            z-index: 100;
+            cursor: pointer;
+            border: none;
+            color: var(--text-gold);
+        }
+
+        .divider-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px 0;
+            opacity: 0.6;
+        }
+        
+        .divider-icon::before, .divider-icon::after {
+            content: '';
+            height: 1px;
+            width: 60px;
+            background-color: currentColor;
+            margin: 0 15px;
+            opacity: 0.5;
+        }
+
+        .flower-divider {
+            width: 150px;
+            margin: 40px auto;
+            opacity: 0.5;
+        }
+
+        /* --- Sections --- */
+        section {
+            padding: 60px 20px;
+            position: relative;
+        }
+
+        /* 1. Hero Section (Video Background) */
+        .hero-video-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .bg-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: -1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-top-text {
+            font-family: var(--font-sans);
+            letter-spacing: 4px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero-names {
+            font-family: var(--font-script);
+            font-size: 5.5rem;
+            line-height: 1;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            margin: -10px 0;
+        }
+        
+        .hero-amp {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.5rem;
+            margin: 15px 0;
+        }
+        
+        .hero-date {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ffffff;
+            z-index: 1;
+        }
+        
+        .scroll-arrow {
+            width: 30px;
+            height: 30px;
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        /* 2. Countdown & Welcome */
+        .title-script {
+            font-family: var(--font-script);
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+        .subtitle-caps {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+        .countdown-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+        .cd-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+        .cd-item:not(:last-child)::after {
+            content: '|';
+            position: absolute;
+            right: -12px;
+            top: 5px;
+            color: var(--border-color);
+            font-weight: 300;
+        }
+        .cd-number {
+            font-size: 2rem;
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+        .cd-label {
+            font-family: var(--font-sans);
+            font-size: 0.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .welcome-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* 3. When & Where */
+        .time-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .time-block {
+            display: flex;
+            flex-direction: column;
+        }
+        .time-main {
+            font-size: 2rem;
+        }
+        .time-sub {
+            font-family: var(--font-sans);
+            font-size: 0.5rem;
+            letter-spacing: 2px;
+            color: #bfae99;
+            margin-top: 5px;
+        }
+
+        /* 4. Our Moments (Slider) */
+        .slider-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 15px;
+            padding: 20px 0;
+            scrollbar-width: none;
+        }
+        .slider-container::-webkit-scrollbar {
+            display: none;
+        }
+        .slide {
+            scroll-snap-align: center;
+            min-width: 85vw;
+            height: 450px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        /* 5. Venue */
+        .venue-sketch {
+            width: 80%;
+            max-width: 300px;
+            margin: 0 auto 20px;
+            mix-blend-mode: multiply;
+        }
+        .venue-name {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        .venue-subtitle {
+            font-family: var(--font-script);
+            font-size: 3rem;
+            margin-bottom: 5px;
+        }
+        .map-container {
+            width: 100%;
+            max-width: 400px;
+            height: 250px;
+            margin: 30px auto;
+            background: #eee;
+            border-radius: 4px;
+            position: relative;
+        }
+        .map-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-gold);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        /* 6. Dress Code */
+        .dress-code-card {
+            background: #fbfaf8;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px 20px;
+            max-width: 350px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+        .dc-title {
+            font-family: var(--font-script);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .dc-gender {
+            font-family: var(--font-script);
+            font-size: 2rem;
+            margin-top: 20px;
+        }
+        .dc-desc {
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        .dc-line {
+            width: 40px;
+            height: 1px;
+            background: var(--border-color);
+            margin: 20px auto;
+        }
+
+        /* 7. Kids Note */
+        .kids-note {
+            background-color: var(--bg-brown);
+            color: #fff;
+            padding: 60px 20px;
+        }
+        .kids-note .title-script {
+            color: #fff;
+        }
+        .kids-desc {
+            font-style: italic;
+            font-size: 1.1rem;
+            max-width: 350px;
+            margin: 20px auto 40px;
+            line-height: 1.6;
+        }
+
+        /* 8. RSVP Form */
+        .form-container {
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .form-desc {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        input[type="radio"] {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--text-gold);
+            border-radius: 50%;
+            display: grid;
+            place-content: center;
+        }
+        input[type="radio"]::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            background-color: var(--text-gold);
+        }
+        input[type="radio"]:checked::before {
+            transform: scale(1);
+        }
+        .input-field {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 0;
+            color: var(--text-gold);
+            font-family: var(--font-serif);
+            font-size: 1rem;
+        }
+        .input-field:focus {
+            outline: none;
+            border-bottom-color: var(--text-gold);
+        }
+        .textarea-field {
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 15px;
+            height: 100px;
+            color: var(--text-gold);
+            font-family: var(--font-serif);
+            resize: none;
+        }
+        .counter {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .counter-btn {
+            width: 35px;
+            height: 35px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-gold);
+            border-radius: 4px;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .submit-btn {
+            width: 100%;
+            background-color: #a8947b;
+            color: #fff;
+            border: none;
+            padding: 15px;
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 20px 80px;
+        }
+        .footer-rings {
+            width: 40px;
+            opacity: 0.5;
+            margin-bottom: 20px;
+        }
+        .footer-names {
+            font-family: var(--font-script);
+            font-size: 2.5rem;
+        }
+        /* Envelope Cover Styles */
+.envelope-screen {
+    position: fixed;
+    inset: 0; /* by3ml top, bottom, left, right : 0 */
+    width: 100%;
+    height: 100vh;
+    z-index: 9999; /* 3ashan yb2a fo2 ay 7aga fl website */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5f4f0;
+    transition: opacity 1.5s ease-in-out, transform 1.5s ease-in-out;
+}
+
+.env-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.seal-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transform: translateY(20px);
+}
+
+.gold-seal {
+    width: 120px; /* Zabaty el ma2as 3ala hasab sortek */
+    transition: transform 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+.seal-container:hover .gold-seal {
+    transform: scale(1.1);
+}
+
+.click-hint {
+    margin-top: 15px;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    color: #8b6d47;
+    opacity: 0.7;
+}
+
+/* Animation lma ndoos */
+.envelope-screen.opened {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.1); /* By3ml effect eno bykber w ykhtefy */
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* 3ashan nwa2af scroll el saf7a w el envelope ma2fool */
+body.locked {
+    overflow: hidden;
+}
+/* Envelope Cover Styles Update */
+.envelope-screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 9999;
+    cursor: pointer; /* Ykhaly el shasha kolaha clickable */
+    background-color: #f5f4f0;
+    transition: opacity 1s ease-in-out; /* Fade effect */
+}
+
+.env-video, .env-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 3ashan ymaly el shasha kowayes */
+}
+
+.env-bg {
+    z-index: 2; /* Fo2 el video */
+    transition: opacity 0.5s ease; /* 3ashan tkhtefy b-n3oma lma ndoos */
+}
+
+.env-video {
+    z-index: 1; /* Taht el sora */
+}
+
+/* Class hydeefo el JavaScript 3ashan ykhfy el shasha b3d ma tftah */
+.envelope-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+.program-subtitle {
+    text-align: center; 
+    font-size: 1.1rem; 
+    color: #a68966; 
+    margin-top: -10px; 
+    margin-bottom: 40px; 
+    font-style: italic;
+}
+
+.timeline-wrapper {
+    position: relative;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 10px 0;
+    text-align: center;
+}
+
+/* الخط الرأسي الوردي/الذهبي الممتد في الخلفية */
+.timeline-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background-color: #d8cebe; 
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 45px;
+    z-index: 2;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+/* الدوائر المفرغة في المنتصف */
+.timeline-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #fcfbfa; /* ضعي هنا نفس لون خلفية دعوتك ليظهر مفرغاً */
+    border: 2px solid #a68966; 
+    border-radius: 50%;
+    margin: 0 auto 12px auto;
+}
+
+.timeline-time {
+    font-size: 1.1rem;
+    color: #a68966;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.timeline-title {
+    font-size: 1.8rem;
+    color: #2b2b2b;
+    margin: 5px 0;
+    font-weight: normal;
+}
+
+.timeline-desc {
+    font-size: 0.95rem;
+    color: #666;
+    margin: 0;
+    padding: 0 10px;
+}
+    </style>
+</head>
+<body>
+ <!-- Envelope Intro Screen -->
+<div id="envelope-screen" class="envelope-screen" onclick="openInvitation()">
+    <!-- 1. El video elly hy-play lma ndoos (Mkfy wra el sora fl awel) -->
+    <video id="envelope-video" class="env-video" muted playsinline preload="auto">
+        <source src="./goldleaf-offwhite-open.mp4" type="video/mp4">
+    </video>
+    
+    <!-- 2. El sora el thabta (El envelope ma2fool) di elly htban fl awel -->
+    <img id="envelope-static" src="https://wedvite.net/envelopes/goldleaf-offwhite-open-poster.jpg" class="env-bg" alt="Envelope Closed">
+</div>
+    <!-- Audio Button -->
+    <button class="audio-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+    </button>
+
+    <!-- Hero Section (Video Background) -->
+    <section class="hero-video-section">
+        <!-- Background Video -->
+        <video class="bg-video" autoplay loop muted playsinline>
+            <!-- 7oti masar el video bta3ek hena -->
+            <source src="./WhatsApp Video 2026-07-08 at 9.06.28 AM.mp4" type="video/mp4">
+        </video>
+        
+        <!-- Dark Overlay -->
+        <div class="video-overlay"></div>
+
+        <div class="hero-content">
+            <div class="hero-top-text">We're Getting Married</div>
+            <div class="hero-names gs-reveal">عمر</div>
+            <div class="hero-amp">&</div>
+            <div class="hero-names gs-reveal">جُمان</div>
+            
+            <div class="divider-icon" style="color: #ffffff;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            
+            <div class="hero-date"> ٨ اغسطس ٢٠٢٦</div>
+        </div>
+        
+        <div class="scroll-down">
+            <div class="scroll-arrow">↓</div>
+            Scroll Down
+        </div>
+    </section>
+
+    <!-- Countdown & Welcome -->
+    <section>
+        <img src="data:image/svg+xml;utf8,<svg viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'><path d='M50 10 Q60 0 70 10 T90 10' stroke='%23d8cebe' fill='none'/><circle cx='50' cy='10' r='3' fill='none' stroke='%23d8cebe'/><path d='M50 10 Q40 0 30 10 T10 10' stroke='%23d8cebe' fill='none'/></svg>" class="flower-divider" alt="divider">
+        
+        <h2 class="title-script">Countdown</h2>
+        <div class="subtitle-caps">Until 8 August 2026</div>
+        
+       <div class="countdown-grid">
+    <div class="cd-item"><span class="cd-number" id="days">00</span><span class="cd-label">Days</span></div>
+    <div class="cd-item"><span class="cd-number" id="hours">00</span><span class="cd-label">Hours</span></div>
+    <div class="cd-item"><span class="cd-number" id="minutes">00</span><span class="cd-label">Mins</span></div>
+    <div class="cd-item"><span class="cd-number" id="seconds">00</span><span class="cd-label">Secs</span></div>
+</div>
+<h2 class="title-script">أهلاً بكم!</h2>
+        <p class="welcome-text">منذ اللحظة الأولى، علمنا أن قصتنا تستحق الاحتفال. يشرفنا وجودكم معنا ونحن نبدأ هذا الفصل الجديد — محاطين بأكثر الأشخاص الذين نحبهم.</p>
+    </section>
+
+    <!-- الزمان والمكان -->
+    <section>
+        <img src="data:image/svg+xml;utf8,<svg viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'><path d='M50 10 Q60 0 70 10 T90 10' stroke='%23d8cebe' fill='none'/><circle cx='50' cy='10' r='3' fill='none' stroke='%23d8cebe'/><path d='M50 10 Q40 0 30 10 T10 10' stroke='%23d8cebe' fill='none'/></svg>" class="flower-divider" alt="فاصل">
+        
+       <!-- قسم برنامج اليوم (Timeline) -->
+    <section class="program-section">
+        <!-- شكل الإكليل العلوي المبسط -->
+        <div class="program-flower-icon">
+            <svg width="80" height="80" viewBox="0 0 100 100" fill="none" stroke="#a68966" stroke-width="1" style="margin: 0 auto; display: block; opacity: 0.7;">
+                <circle cx="50" cy="50" r="35" stroke-dasharray="4 3"/>
+                <path d="M45 12 C 48 15, 52 15, 55 12" />
+                <path d="M12 45 C 15 48, 15 52, 12 55" />
+                <path d="M88 45 C 85 48, 85 52, 88 55" />
+            </svg>
+        </div>
+
+        <h2 class="title-script" style="font-size: 2.5rem; text-align: center; margin-top: 10px;">برنامج اليوم</h2>
+        <p class="program-subtitle">ما رتبناه لكم</p>
+
+        <!-- حاوية الجدول الزمني الداخلي -->
+        <div class="timeline-wrapper">
+            
+            <!-- الفقرة الأولى: الاستقبال -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-time">٩:٠٠ م</div>
+                <h3 class="timeline-title">الاستقبال</h3>
+                <p class="timeline-desc">استقبال الضيوف والترحيب بهم</p>
+            </div>
+
+            <!-- الفقرة الثانية: العشاء -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-time">١٠:٣٠ م</div>
+                <h3 class="timeline-title">العشاء</h3>
+                <p class="timeline-desc">مأدبة عشاء بصحبة الأهل والأحباب</p>
+            </div>
+
+            <!-- الفقرة الثالثة: السهرة -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-time">١٢:٠٠ ص</div>
+                <h3 class="timeline-title">السهرة</h3>
+                <p class="timeline-desc">أمسية وسمر بصحبة الأهل والأحباب</p>
+            </div>
+
+        </div>
+    </section>
+        
+        <img src="data:image/svg+xml;utf8,<svg viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'><path d='M50 10 Q60 0 70 10 T90 10' stroke='%23d8cebe' fill='none'/><circle cx='50' cy='10' r='3' fill='none' stroke='%23d8cebe'/><path d='M50 10 Q40 0 30 10 T10 10' stroke='%23d8cebe' fill='none'/></svg>" class="flower-divider" alt="فاصل">
+    </section>
+
+    
+    <!-- المكان (أورو بلازا) -->
+    <section style="padding-top: 0;">
+        <img src="https://wedvite.net/royal/venue-illustration.webp" class="venue-sketch" alt="رسم توضيحي للمكان">
+        <h3 class="venue-name">قاعات قصر تريو </h3>
+        <div class="venue-subtitle">قاعه ٣ </div>
+        <div style="font-size: 1.2rem; margin-bottom: 20px;">مكان الحفل</div>
+        
+      <div class="map-container" style="position: relative; height: 250px;">
+    <!-- الرابط اللي بيغطي الصورة كلها وبيفتح اللوكيشن -->
+    <a href="https://www.google.com/maps/place/Trio+Palace+Halls/@31.9923699,35.8640752,17z/" target="_blank" style="display: block; width: 100%; height: 100%; text-decoration: none;">
+        
+        <!-- النوتة الصغيرة اللي فوق عشان الضيف يفهم إنها بتفتح الخريطة -->
+        <div style="position: absolute; top: 10px; left: 10px; background: white; padding: 8px 12px; border-radius: 4px; font-family: var(--font-sans); font-size: 12px; font-weight: 500; color: #333; box-shadow: 0 2px 4px rgba(0,0,0,0.1); z-index: 10;">
+            اضغط لفتح الموقع ↗
+        </div>
+        
+        <!-- صورة القاعة بتاعتك -->
+        <img src="./WhatsApp Image 2026-07-08 at 9.51.01 AM.jpeg" style="width: 100%; height: 100%; object-fit: cover; border-radius: 4px; display: block;" alt="مكان الحفل">
+        
+    </a>
+</div>
+        
+        <button class="map-btn">
+            <span style="margin-right: 8px;">◎</span> عرض على الخرائط
+        </button>
+    </section>
+
+    <!-- قواعد الزي -->
+    <section>
+        <img src="data:image/svg+xml;utf8,<svg viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'><path d='M50 10 Q60 0 70 10 T90 10' stroke='%23d8cebe' fill='none'/><circle cx='50' cy='10' r='3' fill='none' stroke='%23d8cebe'/><path d='M50 10 Q40 0 30 10 T10 10' stroke='%23d8cebe' fill='none'/></svg>" class="flower-divider" alt="فاصل">
+        
+        <div class="dress-code-card">
+            <h2 class="dc-title">قواعد الزي</h2>
+            <div class="dc-gender">السيدات</div>
+            <div class="dc-desc">فستان سهرة أو ملابس رسمية</div>
+            <div class="dc-line"></div>
+            <div class="dc-gender">الرجال</div>
+            <div class="dc-desc">بدلة داكنة وربطة عنق</div>
+        </div>
+    </section>
+
+    <!-- قسم الهدايا -->
+    <section>
+        <h2 class="title-script" style="font-size: 2.5rem;">الهدايا</h2>
+        <p class="welcome-text" style="font-style: italic;">حضوركم هو أعظم هدية يمكن أن نتلقاها.</p>
+        <img src="data:image/svg+xml;utf8,<svg viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'><path d='M50 10 Q60 0 70 10 T90 10' stroke='%23d8cebe' fill='none'/><circle cx='50' cy='10' r='3' fill='none' stroke='%23d8cebe'/><path d='M50 10 Q40 0 30 10 T10 10' stroke='%23d8cebe' fill='none'/></svg>" class="flower-divider" alt="فاصل">
+    </section>
+
+    <!-- ملاحظة بخصوص الأطفال -->
+    <section class="kids-note">
+        <h2 class="title-script">ملاحظة بخصوص الأطفال</h2>
+        <p class="kids-desc">نحن نحب صغاركم! لكن نرجو التكرم بترك الأطفال بعيداً عن حلبة الرقص.</p>
+        <h2 class="title-script" style="font-size: 2.5rem;">نراكم هناك!</h2>
+    </section>
+
+   <section>
+    <h2 class="title-script">اترك رسالة</h2>
+    <p class="form-desc">شاركنا حبك، تمنياتك، أو رسالة للعروسين!</p>
+
+    <form class="form-container" action="https://formsubmit.co/mayaromer10@gmail.com" method="POST">
+        
+        <input type="hidden" name="_subject" value="تأكيد حضور جديد في الفرح! 🎉">
+        <input type="hidden" name="_captcha" value="false">
+
+        <div class="form-group">
+            <label class="form-label">هل ستحضر؟ *</label>
+            <div class="radio-group">
+                <label class="radio-label">
+                    <input type="radio" name="موقف الحضور" value="نعم، سأحضر" checked> نعم، سأحضر
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="موقف الحضور" value="عذراً، لن أتمكن من الحضور"> عذراً، لن أتمكن من الحضور
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">اسم (أسماء) الضيف *</label>
+            <input type="text" name="اسم الضيف" class="input-field" placeholder="اسمك" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">رقم الهاتف للتواصل *</label>
+            <input type="tel" name="رقم الهاتف" class="input-field" placeholder="+20 100 000 0000" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">ما هو إجمالي عدد الضيوف؟</label>
+            <div class="counter">
+                <button type="button" class="counter-btn" onclick="let gc = document.getElementById('gcount'); let val = Math.max(1, parseInt(gc.innerText) - 1); gc.innerText = val; document.getElementById('hidden-gcount').value = val;">-</button>
+                <span id="gcount" style="font-weight: 500;">1</span>
+                <button type="button" class="counter-btn" onclick="let gc = document.getElementById('gcount'); let val = parseInt(gc.innerText) + 1; gc.innerText = val; document.getElementById('hidden-gcount').value = val;">+</button>
+            </div>
+            
+            <input type="hidden" name="إجمالي عدد الضيوف" id="hidden-gcount" value="1">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">رسالتك</label>
+            <textarea name="الرسالة والتهنئة" class="textarea-field" placeholder="اكتب لنا بضع كلمات..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            إرسال الرسالة
+        </button>
+    </form>
+</section>
+    <!-- التذييل -->
+    <footer>
+        <svg class="footer-rings" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="10" r="8"></circle>
+            <circle cx="28" cy="10" r="8"></circle>
+        </svg>
+        <h2 class="footer-names">عمر و جُمان</h2>
+        <div class="subtitle-caps" style="margin-top: 10px;">٨ اغسطس ٢٠٢٦</div>
+    </footer>
+
+    <!-- GSAP for Cinematic Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Subtle entrance animation for Hero text
+        gsap.from(".hero-names", {
+            y: 30,
+            opacity: 0,
+            duration: 1.5,
+            stagger: 0.2,
+            ease: "power3.out",
+            delay: 0.5
+        });
+
+        // Fade in sections on scroll
+        gsap.utils.toArray('section:not(.hero-video-section)').forEach(section => {
+            gsap.from(section, {
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 40,
+                opacity: 0,
+                duration: 1.2,
+                ease: "power2.out"
+            });
+        });
+        // Set the date we're counting down to (22 November 2026, 5:00 PM)
+const countDownDate = new Date("Aug 8, 2026 17:00:00").getTime();
+
+const x = setInterval(function() {
+    const now = new Date().getTime();
+    const distance = countDownDate - now;
+
+    // Time calculations for days, hours, minutes and seconds
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    // Output the result in the elements with ids
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+
+    // If the count down is over
+    if (distance < 0) {
+        clearInterval(x);
+        document.getElementById("days").innerText = "00";
+        document.getElementById("hours").innerText = "00";
+        document.getElementById("minutes").innerText = "00";
+        document.getElementById("seconds").innerText = "00";
+    }
+}, 1000);
+// E2fely el scroll awel ma el saf7a t-load
+document.body.classList.add('locked');
+
+function openInvitation() {
+    const staticImg = document.getElementById('envelope-static');
+    const video = document.getElementById('envelope-video');
+    const envelopeScreen = document.getElementById('envelope-screen');
+    
+    // 1. Ekhfy el sora el thabta (el poster)
+    staticImg.style.opacity = '0';
+    
+    // 2. Sha3'aly video el envelope w howa bytfte7
+    video.play();
+    
+    // 3. Awel ma el video ykhlas, ekhfy el shasha kolaha w efta7y el scroll
+    video.onended = function() {
+        envelopeScreen.classList.add('hidden');
+        document.body.classList.remove('locked');
+    };
+    
+    // (Backup) law el video fahto tawel aw fih moshkela, nkhfeh b3d 3.5 sawany
+    setTimeout(() => {
+        envelopeScreen.classList.add('hidden');
+        document.body.classList.remove('locked');
+    }, 3500); 
+}
+    </script>
+</body>
+</html>
