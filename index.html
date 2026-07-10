@@ -703,6 +703,9 @@ body.locked {
     </style>
 </head>
 <body>
+    <audio id="bg-music" loop prelaod="auto">
+    <source src="./waltz_then_the_gilded_then_vows.mp3.mpeg" type="audio/mpeg">
+</audio>
  <!-- Envelope Intro Screen -->
 <div id="envelope-screen" class="envelope-screen" onclick="openInvitation()">
     <!-- 1. El video elly hy-play lma ndoos (Mkfy wra el sora fl awel) -->
@@ -723,7 +726,7 @@ body.locked {
         <!-- Background Video -->
         <video class="bg-video" autoplay loop muted playsinline>
             <!-- 7oti masar el video bta3ek hena -->
-            <source src="./WhatsApp Video 2026-07-09 at 4.02.56 PM.mp4" type="video/mp4">
+            <source src="./video.mp4" type="video/mp4">
         </video>
         
         <!-- Dark Overlay -->
@@ -1006,6 +1009,64 @@ function openInvitation() {
         envelopeScreen.classList.add('hidden');
         document.body.classList.remove('locked');
     }, 3500); 
+}
+// امسحي دالة openInvitation القديمة وحطي دي مكانها:
+function openInvitation() {
+    const staticImg = document.getElementById('envelope-static');
+    const video = document.getElementById('envelope-video');
+    const envelopeScreen = document.getElementById('envelope-screen');
+    const bgMusic = document.getElementById('bg-music');
+    
+    // 1. تشغيل الأغنية فوراً مع أول كبسة على الجواب
+    if (bgMusic) {
+        bgMusic.play().catch(error => {
+            console.log("Audio autoplay prevented, waiting for trigger:", error);
+        });
+    }
+    
+    // 2. إخفاء الصورة الثابتة وتشغيل فيديو الـ envelope
+    if (staticImg) staticImg.style.opacity = '0';
+    if (video) video.play();
+    
+    function triggeriPhoneFix() {
+        envelopeScreen.classList.add('hidden');
+        document.body.classList.remove('locked');
+        
+        setTimeout(() => {
+            ScrollTrigger.refresh();
+            window.dispatchEvent(new Event('resize'));
+        }, 100);
+    }
+    
+    if (video) {
+        video.onended = function() {
+            triggeriPhoneFix();
+        };
+    }
+    
+    setTimeout(() => {
+        if (!envelopeScreen.classList.contains('hidden')) {
+            triggeriPhoneFix();
+        }
+    }, 3500); 
+}
+
+// -------------------------------------------------------------
+// كود التحكم في زرار الصوت (كتم / تشغيل) لو الضيف حب يقفلها
+// -------------------------------------------------------------
+const audioBtn = document.querySelector('.audio-btn');
+const bgMusic = document.getElementById('bg-music');
+
+if (audioBtn && bgMusic) {
+    audioBtn.addEventListener('click', () => {
+        if (bgMusic.paused) {
+            bgMusic.play();
+            audioBtn.style.opacity = '1'; // شكل الزرار وهو شغال
+        } else {
+            bgMusic.pause();
+            audioBtn.style.opacity = '0.5'; // شكله وهو مكتوم
+        }
+    });
 }
     </script>
 </body>
